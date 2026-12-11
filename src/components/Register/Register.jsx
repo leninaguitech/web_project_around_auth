@@ -1,47 +1,62 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
+import useFormValidation from "../../hooks/useFormValidation";
 
 function Register({ onRegister }) {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  function handleEmailChange(event) {
-    setEmail(event.target.value);
-  }
-
-  function handlePasswordChange(event) {
-    setPassword(event.target.value);
-  }
+  const { formRef, values, errors, isValid, handleChange } = useFormValidation({
+    email: "",
+    password: "",
+  });
 
   // Este componente solo envía los datos; la solicitud a la API la hace App.
+  // Si el formulario no es válido, no se envía nada.
   function handleSubmit(event) {
     event.preventDefault();
-    onRegister({ email, password });
+
+    if (!isValid) {
+      return;
+    }
+
+    onRegister({ email: values.email, password: values.password });
   }
 
   return (
     <section className="auth">
       <h2 className="auth__title">Regístrate</h2>
-      <form className="auth__form" onSubmit={handleSubmit}>
+      <form
+        className="auth__form"
+        ref={formRef}
+        noValidate
+        onSubmit={handleSubmit}
+      >
         <input
           type="email"
           name="email"
           placeholder="Correo electrónico"
-          className="auth__input"
-          value={email}
-          onChange={handleEmailChange}
+          className={`auth__input ${errors.email ? "auth__input_type_error" : ""}`}
+          pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+          title="Escribe un correo válido, por ejemplo nombre@correo.com."
+          value={values.email}
+          onChange={handleChange}
           required
         />
+        <span className="auth__error">{errors.email}</span>
         <input
           type="password"
           name="password"
-          placeholder="Contraseña"
-          className="auth__input"
-          value={password}
-          onChange={handlePasswordChange}
+          placeholder="Contraseña (mínimo 8 caracteres)"
+          className={`auth__input ${errors.password ? "auth__input_type_error" : ""}`}
+          minLength="8"
+          maxLength="50"
+          value={values.password}
+          onChange={handleChange}
           required
         />
-        <button type="submit" className="auth__submit">
+        <span className="auth__error">{errors.password}</span>
+        <button
+          type="submit"
+          className={`auth__submit ${isValid ? "" : "auth__submit_disabled"}`}
+          disabled={!isValid}
+        >
           Regístrate
         </button>
       </form>

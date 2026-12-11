@@ -1,21 +1,20 @@
-import { useState } from "react";
 import Popup from "../Popup/Popup";
+import useFormValidation from "../../hooks/useFormValidation";
 
 function NewCard({ onClose, onAddPlaceSubmit }) {
-  const [title, setTitle] = useState("");
-  const [link, setLink] = useState("");
-
-  function handleTitleChange(event) {
-    setTitle(event.target.value);
-  }
-
-  function handleLinkChange(event) {
-    setLink(event.target.value);
-  }
+  const { formRef, values, errors, isValid, handleChange } = useFormValidation({
+    title: "",
+    url: "",
+  });
 
   function handleSubmit(event) {
     event.preventDefault();
-    onAddPlaceSubmit({ name: title, link });
+
+    if (!isValid) {
+      return;
+    }
+
+    onAddPlaceSubmit({ name: values.title, link: values.url });
   }
 
   return (
@@ -23,6 +22,7 @@ function NewCard({ onClose, onAddPlaceSubmit }) {
       <form
         className="popup__form popup__form_add"
         name="card-form"
+        ref={formRef}
         noValidate
         onSubmit={handleSubmit}
       >
@@ -31,26 +31,32 @@ function NewCard({ onClose, onAddPlaceSubmit }) {
           id="title-input"
           name="title"
           placeholder="Título"
-          className="popup__input"
+          className={`popup__input ${errors.title ? "popup__input_type_error" : ""}`}
           minLength="2"
           maxLength="30"
-          value={title}
-          onChange={handleTitleChange}
+          value={values.title}
+          onChange={handleChange}
           required
         />
-        <span className="title-input-error popup__error"></span>
+        <span className="title-input-error popup__error">{errors.title}</span>
         <input
           type="url"
           id="url-input"
           name="url"
           placeholder="Link de imagen"
-          className="popup__input"
-          value={link}
-          onChange={handleLinkChange}
+          className={`popup__input ${errors.url ? "popup__input_type_error" : ""}`}
+          pattern="https?://.+"
+          title="El enlace debe empezar con http:// o https://."
+          value={values.url}
+          onChange={handleChange}
           required
         />
-        <span className="url-input-error popup__error"></span>
-        <button type="submit" className="popup__submit">
+        <span className="url-input-error popup__error">{errors.url}</span>
+        <button
+          type="submit"
+          className={`popup__submit ${isValid ? "" : "popup__submit_disabled"}`}
+          disabled={!isValid}
+        >
           Crear
         </button>
       </form>

@@ -20,6 +20,10 @@ tarjetas; los demás son enviados a la página de inicio de sesión.
   tarjetas, dar y quitar 'me gusta'
 - El encabezado cambia según el usuario: visitantes ven 'Regístrate' o
   'Iniciar sesión'; usuarios autorizados ven su correo y 'Cerrar sesión'
+- Validación de formularios con JavaScript (login, registro, editar perfil,
+  avatar y nueva tarjeta): mensajes de error debajo de cada campo y botón
+  deshabilitado hasta que los datos sean válidos, así no se envían datos
+  inválidos
 - Diseño adaptable a pantallas pequeñas
 
 ## Tecnologías y técnicas
@@ -28,7 +32,8 @@ tarjetas; los demás son enviados a la página de inicio de sesión.
 - React Router v5 (Switch, Route, Redirect, Link, useHistory, useLocation)
 - Componente de orden superior ProtectedRoute para proteger rutas
 - Context API (CurrentUserContext) y estado elevado en App
-- Hooks (useState, useEffect, useContext, useRef)
+- Hooks (useState, useEffect, useContext, useRef) y un hook propio,
+  useFormValidation, que usa la API de validación del navegador
 - fetch con clase Api y módulo utils/auth.js para registro y autorización
 - JWT guardado en localStorage
 - Oxlint

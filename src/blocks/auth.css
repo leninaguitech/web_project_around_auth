@@ -46,6 +46,21 @@
   border-bottom-color: white;
 }
 
+.auth__input_type_error,
+.auth__input_type_error:focus {
+  border-bottom-color: #ff6b6b;
+}
+
+/* Mensaje de error de cada campo: se pega debajo del campo */
+.auth__error {
+  display: block;
+  min-height: 16px;
+  margin: -24px 0 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #ff6b6b;
+}
+
 .auth__submit {
   height: 50px;
   margin-top: 18px;
@@ -61,6 +76,12 @@
 
 .auth__submit:hover {
   opacity: 0.8;
+}
+
+.auth__submit_disabled,
+.auth__submit_disabled:hover {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 .auth__hint {

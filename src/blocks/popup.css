@@ -132,7 +132,8 @@
 }
 
 /* ── Botón deshabilitado ────────────────────────────────────── */
-.popup__submit_disabled {
+.popup__submit_disabled,
+.popup__submit_disabled:hover {
   opacity: 0.3;
   cursor: not-allowed;
 }
